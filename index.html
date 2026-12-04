@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>NOLLÉ — Your style, your expression</title>
+  <meta name="description" content="Discover NOLLÉ: clothing designed for your own expression.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">DELIVERY VIA YALIDINE · CASH ON DELIVERY</div>
+  <header class="site-header">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <a class="wordmark" href="#" data-page="home">NOLLÉ<span>.</span></a>
+    <nav id="mainNav">
+      <a href="#" data-page="home">Home</a>
+      <a href="#" data-page="shop">Shop</a>
+      <a href="#" data-page="categories">Categories</a>
+      <a href="#" data-page="new">New arrivals</a>
+      <a href="#" data-page="promotions">Promotions</a>
+      <a href="#" data-page="faq">FAQ</a>
+      <a href="#" data-page="about">About NOLLÉ</a>
+    </nav>
+    <div class="header-actions">
+      <button class="text-button" id="searchToggle" aria-label="Search">⌕</button>
+      <button class="bag-button" id="bagToggle">Bag <span id="bagCount">0</span></button>
+    </div>
+  </header>
+  <div class="search-bar hidden" id="searchBar">
+    <input id="searchInput" placeholder="Search pieces..." aria-label="Search products">
+    <button class="text-button" id="searchClose">✕</button>
+  </div>
+
+  <main id="app">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE SOMETHING, JUST FOR YOU</p>
+        <h1>Wear what<br><em>feels like you.</em></h1>
+        <p class="hero-description">Pieces to express your own kind of style.</p>
+        <button class="primary-button" data-page="shop">Explore the shop</button>
+      </div>
+      <div class="hero-art" role="img" aria-label="Abstract editorial fashion image">
+        <div class="art-shape shape-one"></div><div class="art-shape shape-two"></div>
+        <div class="art-caption">NOLLÉ / EVERYDAY EDITION</div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">FIND YOUR NEXT FAVOURITE</p><h2>Shop by category</h2></div><a href="#" data-page="categories" class="quiet-link">View all categories ↗</a></div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="section-block soft-section">
+      <div class="section-heading"><div><p class="eyebrow">JUST ARRIVED</p><h2>New pieces</h2></div><a href="#" data-page="new" class="quiet-link">Discover all ↗</a></div>
+      <div class="product-grid" id="homeProducts"></div>
+    </section>
+
+    <section class="editorial">
+      <p class="eyebrow">THE NOLLÉ EDIT</p><h2>Different pieces.<br><em>Different moods.</em></h2>
+      <p>Find the piece that feels like yours.</p>
+      <button class="outline-button" data-page="shop">Discover the collection</button>
+    </section>
+    <section class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">A LITTLE MORE TO LOVE</p><h2>On offer</h2></div><a href="#" data-page="promotions" class="quiet-link">View promotions ↗</a></div>
+      <div class="product-grid" id="homePromos"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top"><a class="wordmark" href="#" data-page="home">NOLLÉ<span>.</span></a><p>Clothing for your own expression.</p><a href="https://www.instagram.com/by.nolle/" target="_blank" rel="noreferrer">@by.nolle ↗</a></div>
+    <div class="footer-links"><a href="#" data-page="faq">FAQ</a><a href="#" data-page="delivery">Delivery</a><a href="#" data-page="exchanges">Exchanges</a><a href="#" data-page="tracking">Track an order</a><a href="mailto:">Email us</a></div>
+    <small>© <span id="year"></span> NOLLÉ. All rights reserved.</small>
+  </footer>
+
+  <div class="overlay hidden" id="overlay"></div>
+  <aside class="side-panel hidden" id="bagPanel" aria-label="Shopping bag">
+    <div class="panel-head"><h2>Your bag</h2><button class="text-button" data-close>✕</button></div>
+    <div id="bagItems" class="bag-items"></div>
+    <div class="bag-summary"><div><span>Subtotal</span><strong id="bagSubtotal">0 DA</strong></div><p>Delivery is calculated at checkout.</p><button class="primary-button full" id="checkoutButton">Continue to checkout</button></div>
+  </aside>
+  <section class="modal hidden" id="checkoutModal" aria-label="Checkout">
+    <div class="panel-head"><h2>Complete your order</h2><button class="text-button" data-close>✕</button></div>
+    <form id="checkoutForm" class="form-grid">
+      <label>Full name<input name="name" required autocomplete="name"></label>
+      <label>Phone number<input name="phone" required type="tel" autocomplete="tel" placeholder="05 / 06 / 07..."></label>
+      <label>Wilaya<select name="wilaya" id="wilayaSelect" required><option value="">Choose your wilaya</option></select></label>
+      <label>Delivery method<select name="delivery" required><option value="">Choose delivery</option><option value="Home delivery">Home delivery</option><option value="Stop-desk delivery">Stop-desk delivery</option></select></label>
+      <label class="full-span">Address / stop-desk details<textarea name="address" rows="2" placeholder="Enter your address or preferred stop-desk"></textarea></label>
+      <div class="order-totals full-span"><div><span>Products</span><strong id="checkoutSubtotal">0 DA</strong></div><div><span>Delivery</span><strong id="checkoutDelivery">To be confirmed</strong></div><div class="grand-total"><span>Total</span><strong id="checkoutTotal">To be confirmed</strong></div></div>
+      <p class="notice full-span">Cash on delivery. Delivery prices are managed by the store owner. This starter version uses sample settings until you enter your actual Yalidine rates.</p>
+      <button class="primary-button full full-span" type="submit">Place order</button>
+    </form>
+  </section>
+  <section class="modal hidden" id="productModal" aria-label="Product details">
+    <button class="modal-close text-button" data-close>✕</button><div id="productDetail"></div>
+  </section>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
